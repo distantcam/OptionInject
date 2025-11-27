@@ -1,0 +1,21 @@
+<Project>
+
+  <Target Name="_OptionInjectGatherAnalyzers">
+    <ItemGroup>
+      <_OptionInjectAnalyzer Include="@(Analyzer)" Condition="'%(Analyzer.NuGetPackageId)' == 'OptionInject'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_OptionInjectAnalyzerMultiTargeting"
+          Condition="'$(SupportsRoslynComponentVersioning)' != 'true'"
+          AfterTargets="ResolvePackageDependenciesForBuild;ResolveNuGetPackageAssets"
+          DependsOnTargets="_OptionInjectGatherAnalyzers">
+
+    <ItemGroup>
+      <!-- Remove our analyzers targeting roslyn4.x -->
+      <Analyzer Remove="@(_OptionInjectAnalyzer)"
+                Condition="$([System.String]::Copy('%(_OptionInjectAnalyzer.Identity)').IndexOf('roslyn4')) &gt;= 0"/>
+    </ItemGroup>
+  </Target>
+
+</Project>

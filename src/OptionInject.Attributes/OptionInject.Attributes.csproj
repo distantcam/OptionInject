@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>OptionInject</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>OptionInject</PackageId>
+    <Version>0.0.0</Version>
+    <Authors>Cameron MacFarland</Authors>
+    <Description>Source Generator to automatically register options in the service provider.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>readme.md</PackageReadmeFile>
+    <PackageOutputPath>$(ProjectDir)..\..\nugets</PackageOutputPath>
+    <PackageProjectUrl>https://github.com/distantcam/OptionInject</PackageProjectUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OptionInject.Roslyn3.11\OptionInject.Roslyn3.11.csproj"
+                      PrivateAssets="All" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\OptionInject.Roslyn4.0\OptionInject.Roslyn4.0.csproj"
+                      PrivateAssets="All" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\OptionInject.Roslyn4.4\OptionInject.Roslyn4.4.csproj"
+                      PrivateAssets="All" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(ArtifactsPath)\bin\OptionInject.Roslyn3.11\$(ArtifactsPivots)\OptionInject.dll"
+          Pack="true" PackagePath="analyzers/dotnet/roslyn3.11/cs" Visible="false" />
+
+    <None Include="$(ArtifactsPath)\bin\OptionInject.Roslyn4.0\$(ArtifactsPivots)\OptionInject.dll"
+          Pack="true" PackagePath="analyzers/dotnet/roslyn4.0/cs" Visible="false" />
+
+    <None Include="$(ArtifactsPath)\bin\OptionInject.Roslyn4.4\$(ArtifactsPivots)\OptionInject.dll"
+          Pack="true" PackagePath="analyzers/dotnet/roslyn4.4/cs" Visible="false" />
+
+    <None Include="$(ProjectDir)..\..\readme.nuget.md"
+          Pack="true" PackagePath="\readme.md" Visible="false" />
+
+    <None Include="$(ProjectDir)..\..\src\nugetfiles\OptionInject.targets"
+      Pack="true" PackagePath="buildTransitive\net8.0" Visible="false" />
+    <None Include="$(ProjectDir)..\..\src\nugetfiles\OptionInject.targets"
+          Pack="true" PackagePath="buildTransitive\net462" Visible="false" />
+    <None Include="$(ProjectDir)..\..\src\nugetfiles\OptionInject.targets"
+          Pack="true" PackagePath="buildTransitive\netstandard2.0" Visible="false" />
+
+    <None Include="$(ProjectDir)..\..\src\nugetfiles\OptionInject.badcompat.targets"
+          Pack="true" PackagePath="buildTransitive\net461\OptionInject.targets" Visible="false" />
+    <None Include="$(ProjectDir)..\..\src\nugetfiles\OptionInject.badcompat.targets"
+          Pack="true" PackagePath="buildTransitive\netcoreapp2.0\OptionInject.targets" Visible="false" />
+  </ItemGroup>
+
+</Project>
